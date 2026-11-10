@@ -29,6 +29,8 @@ The output has two lists:
 
 Run the domain tools `review` would for this change, from its step 3 table (React: [../review/react-ruleset.md](../review/react-ruleset.md), React Doctor with `--diff <base>` and the repo's ESLint on changed files). Their errors are must-fix; warnings are fix or answer.
 
+A `repo.sibling-*` answer quotes both versions and says why this class must differ; "intended" alone is not an answer. When unsure which order or set is right, match the sibling and say so.
+
 Claims must be true, in answers and in the report. Before writing one that states a config value or environment behavior ("ships PAUSED", "disabled in prod"), `rg` the config files and cite the lines. Before recording an answer that claims something about the code ("only a subclass can reach it", "the framework requires it", "callers never pass null"), check it: the declaring package and modifiers, the config `file:line`, the call sites. A forwarder kept only so tests can reach a method is not a reason: tests in the same package can call `protected` members directly.
 
 ## 3. Comment pass
