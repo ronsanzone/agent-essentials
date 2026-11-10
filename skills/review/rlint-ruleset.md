@@ -20,7 +20,7 @@ It takes seconds. If it fails (no Fireworks key, ast-grep missing), put the erro
 ## Fold the output in
 
 - **Model findings** (`checks: comment.*, guard.*, test.*, prose.*`) are signals from draft checks with no measured precision. Read the flagged range in the real file before deciding. Many will be wrong; that is expected.
-- **Rule hits** (`ast.*`, `rule.*`, `repo.*`) are exact syntax, path or repo-lookup matches. They are usually right about what the code is. Hits that encode a house rule are findings even against repo precedent; dismissing one "because a tool requires it" needs the config `file:line`.
+- **Rule hits** (`ast.*`, `rule.*`, `repo.*`) are exact syntax, path or repo-lookup matches. They are usually right about what the code is. Hits that encode a house rule are findings even against repo precedent or sibling parity. Dismissing one needs a cited exemption (config or repo-guidance `file:line`); without it, keep the finding.
 - Every item lands somewhere: a finding at its real severity tagged `[rlint:<check or rule>]`, or a Dismissed line with the reason. Merge it with a manual finding when they overlap.
 - Do not let rlint set the agenda. It covers a few narrow patterns; the lenses still drive the review.
 

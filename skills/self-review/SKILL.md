@@ -29,7 +29,7 @@ The output has two lists:
 
 Run the domain tools `review` would for this change, from its step 3 table (React: [../review/react-ruleset.md](../review/react-ruleset.md), React Doctor with `--diff <base>` and the repo's ESLint on changed files). Their errors are must-fix; warnings are fix or answer.
 
-Answers must be true. Before recording one that claims something about the code ("only a subclass can reach it", "the framework requires it", "callers never pass null"), check it: the declaring package and modifiers, the config `file:line`, the call sites. A forwarder kept only so tests can reach a method is not a reason: tests in the same package can call `protected` members directly.
+Claims must be true, in answers and in the report. Before writing one that states a config value or environment behavior ("ships PAUSED", "disabled in prod"), `rg` the config files and cite the lines. Before recording an answer that claims something about the code ("only a subclass can reach it", "the framework requires it", "callers never pass null"), check it: the declaring package and modifiers, the config `file:line`, the call sites. A forwarder kept only so tests can reach a method is not a reason: tests in the same package can call `protected` members directly.
 
 ## 3. Comment pass
 
@@ -52,6 +52,10 @@ The review must include its **Parallel code** table when the change ports or mir
 
 Fix every Critical, High and Medium finding, and every house-rule violation at any severity. Lows: fix the cheap ones, list the rest. A finding you think is wrong goes in the report with the reason, not silently dropped.
 
+Two things are not yours to decide alone; list them under **Needs your call** instead:
+- **Design questions** the code leaves open: an intended difference from the siblings, scaffolding that does nothing yet, a choice between failing and skipping.
+- **Removing the only test of a code path.** Replace it with a better test, or keep it and ask.
+
 ## 5. Re-gate and verify
 
 - Rerun `rlint review --mode self --base <base>`. It exits 0 when nothing is left to fix or answer.
@@ -65,6 +69,7 @@ Fix every Critical, High and Medium finding, and every house-rule violation at a
 - Fixed: <count> rlint, <count> comment pass (<deleted> comments deleted), <count> review findings
 - Answered (left as is): `<id>` <rule or check> · <reason>   (one line each)
 - Needs your override: `<id>` <rule> · <why you think it is wrong>
+- Needs your call: <open design question or test you want to remove> · <your recommendation>
 - Open: <what is left and why>
 Evidence: `rlint review --mode self` exit <code>; <test command> → <result>
 ```
