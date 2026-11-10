@@ -46,6 +46,7 @@ Check the file list against every row. For each match: read the ruleset, run its
 | Domain | Detection | Ruleset |
 |---|---|---|
 | React | any `.jsx` or `.tsx` in the file list | `react-ruleset.md` |
+| rlint | any `.java`, `.go`, `.ts`, `.tsx`, `.js` or `.md` in the file list, target in the current repo | `rlint-ruleset.md` |
 
 No match: proceed, having checked.
 
@@ -63,6 +64,12 @@ Local: `git diff <base>...HEAD`, then `git diff HEAD`, kept separate (branch com
 **Correctness.** Does it do what the intent says? Edge cases (empty, nil, boundaries, concurrent access), error paths (swallowed or propagated), state (races, stale closures, dangling references). Idempotency: run it twice, or crash it halfway; if the outcome depends on leftover state, a reconciliation step is missing. A potential bug is a finding only with the call chain that reaches it. "This could be nil" without the path is not.
 
 **Root cause vs symptom.** Guard clauses that mask an invariant violation. Retries that hide a broken contract. Casts that silence a modeling error. A fix in module A that belongs in module B's contract. A fix that is a comment or a convention ("don't do X"): ask whether a type, lint, or runtime check could make the wrong thing impossible. This lens needs reading past the diff: callers, callees, types.
+
+**House rules.** Read [house-rules.md](house-rules.md) once per review. A violation is a finding even where the rest of the repo does the same thing.
+
+**Parallel code.** When the change ports or mirrors a sibling (another provider, endpoint, module), list each changed method beside the sibling's in a table and judge every difference. "Mirrors the AWS version" is never a conclusion without that table.
+
+**Shared state.** When the change adds state to something shared (a cached client, a singleton, a pool, a global), name who else holds it and what the new state does to them.
 
 **Structure.** Validation at the boundary, trusted inside. Orchestration and detail not mixed in one function. Data shapes that match the access pattern. Does the change read as if the design always accounted for it, or bolted on? A new API beside the old one with no external consumers: migrate callers and delete the old path in the same change. Do not penalize simple code for lacking abstraction.
 
@@ -84,7 +91,9 @@ You hold context the lenses do not: the intent, the rest of the codebase, what t
 - **Nitpick gravity.** A review that is all nits means the code is fine. Say so.
 - **Premature abstraction.** Suggest extraction only when the code already needs to change in a second way.
 - **"I would have done it differently"** is not a finding without a concrete problem in the current approach.
-- **Consistency.** Flagging a pattern the rest of the repo uses is missing context, not a finding.
+- **Consistency.** Flagging a pattern the rest of the repo uses is missing context, not a finding, except for house rules: those stand even against precedent.
+- **"A tool requires it."** Dismissing a finding because a linter, framework or config requires the code needs the config `file:line` that says so. Without it, keep the finding.
+- **Types against the wire.** A client type for server data matches what the server sends (strings vs numbers, optional vs required), checked against the server view or a real response.
 - **Keep the uncomfortable ones** that name a concrete execution path or expose a gap in your model of the code. Correctness and security findings get extra scrutiny before dismissal.
 
 Critical plus High: five or fewer. More than that, filter harder or say the change should be split.
@@ -152,6 +161,7 @@ Rules:
 - Dismissed lists what you considered and rejected, including dismissed domain tool warnings. Omit it only when nothing was weighed and rejected.
 
 - A finding stated as confirmed names what confirmed it (test run, repro command, trace) on an `Evidence:` line; otherwise label it plausible.
+- After the output, run any post-review step a loaded ruleset names (rlint: record a verdict per finding).
 
 ## Escalate by reference
 

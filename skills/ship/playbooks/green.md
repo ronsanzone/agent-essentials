@@ -30,7 +30,7 @@ Mode, named in the report's first line:
    - **Human, question:** draft the answer from the code.
    - **Human, disagree:** draft the reasoning.
    - Never post replies or resolve threads; the drafts go in the report.
-7. **One push.** Batch every fix into one push to the PR's head remote. The push reruns CI, so never kick a separate run.
+7. **One push.** Before pushing, run the `self-review` skill on the fixes this pass made (base: the PR head before the pass), so fix commits meet the same bar as the first one. Then batch every fix into one push to the PR's head remote. The push reruns CI, so never kick a separate run.
 8. **Augment review.** After a push, or when Augment has not reviewed the current head:
    - Read `gh api repos/<repo>/pulls/<n>/reviews --paginate` and `gh api repos/<repo>/issues/<n>/comments --paginate`.
    - Post `gh pr comment <n> --body "augment review"` only if the last `augmentcode[bot]` review is for an older commit and no trigger comment is newer than that review.
