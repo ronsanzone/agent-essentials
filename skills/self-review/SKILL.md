@@ -48,7 +48,7 @@ Fix `RESHAPE` flags in scope.
 
 Spawn a subagent to run the `review` skill on the change (`/review <base>..HEAD` plus the working tree), report only, when the harness can. Otherwise run its lenses yourself against [../review/house-rules.md](../review/house-rules.md) as if someone else wrote the code.
 
-The review must include its **Parallel code** table when the change ports or mirrors siblings, with every sibling as a column. Read the table before fixing: an unjustified difference from the siblings is a finding even if no other lens flagged it.
+The review must include its **Parallel code** table when the change ports or mirrors siblings, with every sibling as a column, built from `rlint parallel <file>` for Java classes. Read the table before fixing: an unjustified difference from the siblings is a finding even if no other lens flagged it.
 
 Fix every Critical, High and Medium finding, and every house-rule violation at any severity. Lows: fix the cheap ones, list the rest. A finding you think is wrong goes in the report with the reason, not silently dropped.
 
