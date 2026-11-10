@@ -27,6 +27,10 @@ The output has two lists:
 - **Must fix:** lint and path rules, and findings from checks with measured precision. Change the code. Never add a suppression comment. If you believe one is wrong, leave it, and list it in the report as needing the user's override (`rlint answer <id> "<reason>" --by human`, which only the user runs or tells you to run).
 - **Fix or answer:** draft checks, repo lookups, house-style rules with exceptions. Read the flagged code. Fix it, or record why it stays: `rlint answer <id> "<one-line reason>"` (Pi: `rlint_answer`). The reason is shown to the user, so make it specific.
 
+Run the domain tools `review` would for this change, from its step 3 table (React: [../review/react-ruleset.md](../review/react-ruleset.md), React Doctor with `--diff <base>` and the repo's ESLint on changed files). Their errors are must-fix; warnings are fix or answer.
+
+Answers must be true. Before recording one that claims something about the code ("only a subclass can reach it", "the framework requires it", "callers never pass null"), check it: the declaring package and modifiers, the config `file:line`, the call sites. A forwarder kept only so tests can reach a method is not a reason: tests in the same package can call `protected` members directly.
+
 ## 3. Comment pass
 
 Apply [comment-pass.md](comment-pass.md) to the change. Spawn a fresh subagent for it when the harness can (Claude Code `Task`, OpenCode/Pi subagent), with comment-pass.md as its brief and the base as its scope; the author defends its own comments. Otherwise apply it yourself, as strictly. Include the rlint `comment.*` findings from step 2 as hints, not limits.
@@ -43,6 +47,8 @@ Fix `RESHAPE` flags in scope.
 ## 4. Fresh-eyes review
 
 Spawn a subagent to run the `review` skill on the change (`/review <base>..HEAD` plus the working tree), report only, when the harness can. Otherwise run its lenses yourself against [../review/house-rules.md](../review/house-rules.md) as if someone else wrote the code.
+
+The review must include its **Parallel code** table when the change ports or mirrors siblings, with every sibling as a column. Read the table before fixing: an unjustified difference from the siblings is a finding even if no other lens flagged it.
 
 Fix every Critical, High and Medium finding, and every house-rule violation at any severity. Lows: fix the cheap ones, list the rest. A finding you think is wrong goes in the report with the reason, not silently dropped.
 

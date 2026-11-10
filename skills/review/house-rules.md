@@ -13,7 +13,7 @@ Each rule names the rlint rule or check that catches it automatically, when one 
 ## Structure
 - **Reuse before inventing.** Find how the repo already does it and follow that; name the precedent. A second way to do the same thing is a finding. (`repo.helper-exists`)
 - **No pass-through methods or one-implementation interfaces** without a concrete second use. (`repo.single-caller-forwarder`, `repo.single-impl-interface`)
-- **Ported or parallel code matches its sibling.** When a change copies another provider, endpoint or module, compare each changed method with the original side by side and justify every difference.
+- **Ported or parallel code matches its siblings.** When a change copies another provider, endpoint or module, compare each changed method with every sibling (not just the first) and justify every difference.
 - **Keep the change narrow.** Follow-ups go in follow-ups. Feature-flag changes stay in their own change.
 
 ## Comments and names
@@ -25,6 +25,12 @@ Each rule names the rlint rule or check that catches it automatically, when one 
 ## Tests
 - **Transformative, not additive.** Change or remove the tests that covered the old behavior; end with the minimal set.
 - **Every test states its outcome** (assert, verify, expected status or exception). No tests for conditions the code makes impossible, no duplicates of a sibling's path, no sleeps. (`java-test-no-outcome`, `*-test-sleep`, `test.low_value`)
+- **One `await waitFor` per React test:** wait once for the final state. (`*-multiple-waitfor`)
+
+## Types and UI
+- **Client types match the wire:** JSON dates are strings. (`ts-date-in-api-type`)
+- **One type per shape:** no second interface with the same fields. (`repo.duplicate-type`)
+- **No inline styles** where a styled component fits. (`tsx-inline-style`)
 
 ## Messages and prose
 - **Log and error messages name the operation, the object and the cause.** (`message.uninformative`)
@@ -33,5 +39,5 @@ Each rule names the rlint rule or check that catches it automatically, when one 
 ## Repo hygiene
 - **No plans, handoffs or agent notes in the repo.** (`rule.agent_artifact`)
 - **No AI attribution** in commits, PRs or comments. (`rule.ai_attribution`)
-- **New ownership files list the owning team.**
+- **New ownership files list the owning team.** (`repo.owners-missing-team`)
 - **No suppression comments to quiet our own tooling.** A real linter suppression (`//nolint`, `eslint-disable`, `@ts-expect-error`) carries its reason. (`*-suppression-comment`, `*-nolint-without-reason`, `*-directive-without-reason`)

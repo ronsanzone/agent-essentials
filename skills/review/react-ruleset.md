@@ -1,6 +1,10 @@
 # React Ruleset
 
-Domain-specific review rules for React changes. Loaded by the `review` skill when the diff touches React files.
+Domain-specific review rules for React changes. Loaded by the `review` skill when the diff touches React files, and by `self-review` the same way.
+
+Ownership, so nothing is checked twice: React Doctor owns component-level React (hooks, keys, effects, derived state, accessibility). The repo's ESLint owns its configured rules, including `testing-library/*` where a package enables them; run it on the changed files (`npx eslint <files>` from `client/`). rlint owns the gaps neither covers: one `waitFor` per test, inline styles where a styled component fits, `Date` in API types, duplicate interface shapes.
+
+In `self-review`, React Doctor and ESLint errors are must-fix; warnings are fix-or-answer, with the reason in the self-review report.
 
 ## React Doctor Analysis
 

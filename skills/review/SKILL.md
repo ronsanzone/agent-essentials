@@ -67,7 +67,7 @@ Local: `git diff <base>...HEAD`, then `git diff HEAD`, kept separate (branch com
 
 **House rules.** Read [house-rules.md](house-rules.md) once per review. A violation is a finding even where the rest of the repo does the same thing.
 
-**Parallel code.** When the change ports or mirrors a sibling (another provider, endpoint, module), list each changed method beside the sibling's in a table and judge every difference. "Mirrors the AWS version" is never a conclusion without that table.
+**Parallel code.** When the change ports or mirrors existing siblings (other cloud providers, endpoints, modules), find all of them, not the first: the shared base class or interface (`rg "extends <Base>|implements <Iface>"`) or the naming pattern (`AWS…`, `Azure…`, `GCP…`). Fill the **Parallel code** section of the output: one row per changed method, one column per sibling, each cell "same" or the difference. Every difference gets a verdict: intended (with the reason) or a finding. "Mirrors the AWS version" is not a verdict.
 
 **Shared state.** When the change adds state to something shared (a cached client, a singleton, a pool, a global), name who else holds it and what the new state does to them.
 
@@ -91,9 +91,9 @@ You hold context the lenses do not: the intent, the rest of the codebase, what t
 - **Nitpick gravity.** A review that is all nits means the code is fine. Say so.
 - **Premature abstraction.** Suggest extraction only when the code already needs to change in a second way.
 - **"I would have done it differently"** is not a finding without a concrete problem in the current approach.
-- **Consistency.** Flagging a pattern the rest of the repo uses is missing context, not a finding, except for house rules: those stand even against precedent.
+- **Consistency.** Flagging a pattern the rest of the repo uses is missing context, not a finding, except for house rules: those stand even against precedent. A house-rule finding recommends the fix; matching a sibling or the file's style does not downgrade it or turn it into "accept the current style".
 - **"A tool requires it."** Dismissing a finding because a linter, framework or config requires the code needs the config `file:line` that says so. Without it, keep the finding.
-- **Types against the wire.** A client type for server data matches what the server sends (strings vs numbers, optional vs required), checked against the server view or a real response.
+- **Types against the wire.** Every field of a changed client type for server data matches what the server sends (dates are strings in JSON, numbers vs strings, optional vs required), checked against the server view or a real response. Check all fields, not the first mismatch.
 - **Keep the uncomfortable ones** that name a concrete execution path or expose a gap in your model of the code. Correctness and security findings get extra scrutiny before dismissal.
 
 Critical plus High: five or fewer. More than that, filter harder or say the change should be split.
@@ -108,6 +108,13 @@ Follow this template. Skip a severity section with no findings.
 **Intent:** <one sentence>
 **Scope:** <range or PR #> | <N> commits | <N> files | +<added> / -<removed>
 **Verdict:** ship | fix Critical/High first | needs a design conversation. <one clause why>
+
+## Parallel code
+<!-- Required when the change ports or mirrors siblings; otherwise one line: "No parallel code." -->
+
+| Changed method | <Sibling A> | <Sibling B> | <Sibling C> | Verdict |
+|---|---|---|---|---|
+| `name` | same / <difference> | … | … | intended: <why> / finding <ID> |
 <!-- domain tool scores when run, e.g. **React Doctor:** 82/100 (4 warnings) -->
 
 ## Critical
