@@ -19,7 +19,7 @@ Each rule names the rlint rule or check that catches it automatically, when one 
 ## Comments and names
 - **Comments say what the code does or why, never how it got here.** No tickets, phases, prior bugs, "now", "updated to", "as requested". (`*-ticket-in-comment`, `comment.narrates_history`)
 - **No comments that restate the code, no section dividers or numbered steps.** (`comment.restates_code`, `*-divider-comment`)
-- **No Hungarian prefixes in new files:** no `_field`, no `pParam`; existing files keep their style (mms `server/AGENTS.md`). (`java-underscore-field`, `java-p-prefix-param`)
+- **No Hungarian prefixes in new files:** no `_field`, no `pParam`; existing files keep their style. (`java-underscore-field`, `java-p-prefix-param`)
 - **Names say what the thing holds**, not a temporary distinction (old/new, v2, a codename).
 
 ## Tests
