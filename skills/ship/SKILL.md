@@ -31,7 +31,7 @@ This skill runs the same way in Claude Code (`/ship …`), OpenCode (`$ship …`
 ## Hard stops (every playbook)
 
 - **Draft only.** Never mark ready, approve, merge, enqueue in the merge queue, or close a PR unless the user asks for that exact action in this conversation.
-- **Never post review replies or resolve threads.** Draft them in the report for the user to post. The one exception is the `augment review` trigger comment in green.md.
+- **Never resolve threads. Post review replies only through `reply-pack`**, after the user approves the pack in Plannotator in this conversation. The one other comment you may post is the `augment review` trigger in green.md.
 - **Resolve the 10gen remote. Never assume `origin`:** in mongohouse and mms-automation `origin` is the fork.
   ```bash
   UP=$(git remote -v | awk '$2 ~ /github\.com[:\/]10gen\// {print $1; exit}'); UP=${UP:-origin}
