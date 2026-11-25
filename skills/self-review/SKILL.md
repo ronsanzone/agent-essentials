@@ -48,11 +48,14 @@ Fix `RESHAPE` flags in scope.
 
 ## 4. Fresh-eyes review
 
-Spawn a subagent to run the `review` skill on the change (`/review <base>..HEAD` plus the working tree), report only, when the harness can. Otherwise run its lenses yourself against [../review/house-rules.md](../review/house-rules.md) as if someone else wrote the code.
+Run the `review` skill on the change (`<base>..HEAD` plus the working tree), report only. Its step 2 acceptance criteria come from the task: the user's request, the ticket, or the story's store change.
+
+- **Panel** (review step 3b's threshold): run [../review/panel.md](../review/panel.md) from this session, since it spawns the seats.
+- **Single pass**: spawn one subagent to run `review`, when the harness can. Otherwise run its lenses yourself against [../review/house-rules.md](../review/house-rules.md) as if someone else wrote the code.
 
 The review must include its **Parallel code** table when the change ports or mirrors siblings, with every sibling as a column, built from `rlint parallel <file>` for Java classes. Read the table before fixing: an unjustified difference from the siblings is a finding even if no other lens flagged it.
 
-Fix every Critical, High and Medium finding, and every house-rule violation at any severity. Lows: fix the cheap ones, list the rest. A finding you think is wrong goes in the report with the reason, not silently dropped.
+Fix every Critical, High and Medium finding, and every house-rule violation at any severity. Lows: fix the cheap ones, list the rest. A finding you think is wrong goes in the report with the reason, not silently dropped. For a bug-fix finding, write the test first and see it fail on the unfixed code, then fix.
 
 Two things are not yours to decide alone; list them under **Needs your call** instead:
 - **Design questions** the code leaves open: an intended difference from the siblings, scaffolding that does nothing yet, a choice between failing and skipping.
@@ -61,6 +64,7 @@ Two things are not yours to decide alone; list them under **Needs your call** in
 ## 5. Re-gate and verify
 
 - Rerun `rlint review --mode self --base <base>`. It exits 0 when nothing is left to fix or answer.
+- **Closing pass** after fixing step 4 findings: one fresh single-pass `review` subagent gets the step 4 report and the diff of your fixes only. It checks each fixed finding's "Closes when" against the code, and looks for regressions the fixes introduced. Nothing else: no new discovery.
 - At most two fix rounds across steps 2-5. What is still open after that goes to the report, not a third round.
 - Rerun the cheapest check that exercises the change (compile, the targeted test). Fixes from this pass are code changes too.
 
@@ -68,7 +72,7 @@ Two things are not yours to decide alone; list them under **Needs your call** in
 
 ```markdown
 **Self-review:** clean | <N> open
-- Fixed: <count> rlint, <count> comment pass (<deleted> comments deleted), <count> review findings
+- Fixed: <count> rlint, <count> comment pass (<deleted> comments deleted), <count> review findings (single pass | panel <seats>/3; closing pass: <closed>/<fixed> confirmed)
 - Answered (left as is): `<id>` <rule or check> · <reason>   (one line each)
 - Needs your override: `<id>` <rule> · <why you think it is wrong>
 - Needs your call: <open design question or test you want to remove> · <your recommendation>

@@ -38,7 +38,7 @@ It never touches `~/.claude/.mcp.json`, `~/.claude/settings.local.json`, auth, p
 | **maintain-verification-skill** | user (`/maintain-verification-skill`) | Periodic pass that keeps a project's verification skill and feature map honest |
 | **recall** | model + `/recall` | Recall prior work from the `trail` index (`~/code/trail`), its notes and live git/gh state |
 | **reply-pack** | model + `/reply-pack` | Answer review comments on your PR: an HTML pack per thread (comment, diff, why, diagram, reply), approved in Plannotator, then posted |
-| **review** | user (`/review`) | Fast single-pass code review of a PR, branch, ref range, or working tree; folds in rlint signals and the house rules |
+| **review** | user (`/review`) | Code review of a PR, branch, ref range, or working tree against its acceptance criteria; folds in rlint signals and the house rules; large or risky diffs go to a three-model panel with a judge |
 | **self-review** | model + `/self-review` | Strict fix pass over your own change before done/commit/PR: rlint gate, comment pass, fresh-eyes review. `ship` runs it before every commit |
 | **ship** | model + `/ship` | One entry point for the PR lifecycle: `shipctl next` picks the playbook (open a draft PR, get it to green incl. merge queue and comments, Graphite stacks, early-signal Evergreen patches, land and close out tickets) |
 | **show-me** | model + `/show-me` | Help the user understand the current topic visually with concise diagrams and focused HTML artifacts |
