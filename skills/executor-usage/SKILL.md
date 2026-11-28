@@ -17,6 +17,8 @@ The server exposes `search`, `describe`, `call`, `execute`, `resume`, `skills`:
 
 - **Claude Code / Pi:** `mcp__executor__<tool>` (Pi: inside its code mode).
 - **OpenCode (code mode):** `tools.executor.<tool>(...)` inside the outer `execute`.
+- **Shell:** `executor search|describe|call|execute|resume|skills|apps` (`~/bin/executor` runs the CLI bundled with the desktop app, so it matches the server's version; no sign-in needed). `executor mcp` does not work against the local desktop server yet.
+- **Skills over MCP:** each app's skills load as harness skills, such as `executor:florence-memory` in OpenCode (`experimental.mcp_skills`).
 
 Use `call` for one or a few independent calls. Use `execute` (a JS program) when one result feeds the next or a big result must be filtered before it reaches you. Inside `execute`, the integration paths are async functions and `tools.search(...)` / `tools.search.describe({ paths })` work. Fan-out limits and error handling for multi-step programs: [MULTI_STEP_WORKFLOWS.md](MULTI_STEP_WORKFLOWS.md).
 
