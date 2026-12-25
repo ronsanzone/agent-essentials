@@ -1,6 +1,6 @@
 # Multi-step Executor workflows
 
-Load this file only when one user request needs dependent reads, parallel reads, pagination, or a cross-system join inside `execute`.
+Load this file only when one user request needs dependent reads, parallel reads, pagination, or a cross-system join. The snippets are Executor 1's `execute`; on Executor 2 the same bounds hold, with the calls and answers `SKILL.md` describes.
 
 ## Decision gate
 
