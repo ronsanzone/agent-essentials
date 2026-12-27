@@ -1,0 +1,107 @@
+{
+  "cleanupPeriodDays": 210,
+  "env": {
+    "CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING": "1",
+    "CLAUDE_CODE_NO_FLICKER": "1",
+    "ENABLE_TOOL_SEARCH": "true"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "permissions": {
+    "allow": [
+      "Bash(sed -n)",
+      "Bash(npm view *)",
+      "Read(~/notes/context-engineering/**)",
+      "Edit(~/notes/context-engineering/**)",
+      "mcp__executor__execute",
+      "mcp__executor__resume",
+      "Bash(npm ci:*)",
+      "Bash(npm run build:*)",
+      "Bash(npx electron:*)",
+      "Bash(node:*)"
+    ],
+    "defaultMode": "auto",
+    "additionalDirectories": [
+      "~/notes/context-engineering"
+    ]
+  },
+  "model": "fable",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"$HOME/.claude/hooks/guards.sh\" ] && \"$HOME/.claude/hooks/guards.sh\" || true",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"$HOME/.claude/hooks/guards.sh\" ] && \"$HOME/.claude/hooks/guards.sh\" || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "plannotator@plannotator": true
+  },
+  "extraKnownMarketplaces": {
+    "plannotator": {
+      "source": {
+        "source": "github",
+        "repo": "backnotprop/plannotator"
+      }
+    }
+  },
+  "sandbox": {
+    "filesystem": {
+      "allowRead": [
+        "~/.gnupg"
+      ]
+    }
+  },
+  "alwaysThinkingEnabled": true,
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-melon-eap": {
+      "effortLevel": "xhigh"
+    },
+    "claude-opus-5": {
+      "effortLevel": "high"
+    },
+    "claude-fable-5": {
+      "effortLevel": "high"
+    },
+    "claude-melon-lp-eap": {
+      "effortLevel": "high"
+    }
+  },
+  "advisorModel": "fable",
+  "autoDreamEnabled": true,
+  "showThinkingSummaries": true,
+  "skipDangerousModePermissionPrompt": true,
+  "theme": "light-daltonized",
+  "editorMode": "vim",
+  "skipAutoPermissionPrompt": true
+}
