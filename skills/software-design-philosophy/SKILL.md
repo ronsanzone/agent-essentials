@@ -1,5 +1,6 @@
 ---
 name: software-design-philosophy
+disable-model-invocation: true
 description: Use when reviewing code, designing features, or evaluating architecture decisions. Surfaces the most relevant design principles and red flags from "A Philosophy of Software Design" contextually.
 ---
 
