@@ -25,7 +25,7 @@ This skill runs the same way in Claude Code (`/ship …`), OpenCode (`$ship …`
    | `CLOSED`, `NOTHING` | Nothing to ship | Report and stop |
 
    A `stacked:` line in the output also loads [playbooks/stack.md](playbooks/stack.md). `check` is one `shipctl next` plus `shipctl report` when `CI_RED`, with no changes.
-2. **Copy the playbook's numbered steps into your todo list verbatim**, before acting. Use the harness's todo tool, or a numbered checklist in your reply if it has none. A step you skip stays listed with the reason. Do not merge, reorder or summarize the steps.
+2. **Follow the playbook's numbered steps in order.** List them once up front (in the harness's todo tool if it has one, or once in your first reply); later replies report only steps completed or skipped with their reason. Do not merge or reorder steps.
 3. **After each playbook, run `shipctl next` again.** "Get this over the line" means keep going: on `WAITING`, run `shipctl wait`, then `next` again, until `READY` or a stop. That loop needs no harness loop command. A single `open` or `check` stops after one pass.
 
 ## Hard stops (every playbook)

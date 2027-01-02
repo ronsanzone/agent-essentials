@@ -1,6 +1,6 @@
 ---
 name: self-review
-description: Strict review-and-fix pass over your own code change before you report it done, commit it, or open a PR. Runs rlint in self mode, a comment pass, and a fresh-eyes review, then fixes what they find. Use after finishing any code change in a session, and whenever `ship` reaches its self-review step. Not for reviewing someone else's change; use `review` for that.
+description: Strict review-and-fix pass over your own code change before you report it done, commit it, or open a PR. Runs rlint in self mode, a comment pass, and a fresh-eyes review, then fixes what they find. Use before committing a code change or opening a PR, and whenever `ship` reaches its self-review step. Not for reviewing someone else's change; use `review` for that.
 ---
 
 # Self-review

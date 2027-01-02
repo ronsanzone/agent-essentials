@@ -7,9 +7,9 @@ Three reviewers from different model families review the same change independent
 | Seat | Model | Short name |
 |---|---|---|
 | Reviewer | `github-copilot/gpt-6.1-sol#high` | sol |
-| Reviewer | `github-copilot/claude-opus-5.5#medium` | opus |
+| Reviewer | `github-copilot/claude-opus-5.5#high` | opus |
 | Reviewer | `github-copilot/gemini-4-neon#high` | neon |
-| Judge | `github-copilot/claude-opus-5.5#medium` | judge |
+| Judge | `github-copilot/claude-opus-5.5#high` | judge |
 
 Change a model here and nowhere else. Run each seat as a fresh `general` subagent with that `model`. A seat whose model is unavailable is a failed seat, never a silent substitute.
 

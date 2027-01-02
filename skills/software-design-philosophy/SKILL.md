@@ -17,7 +17,7 @@ Determine mode from the input:
 - **Combined mode**: You have both the code and documentation. 
 
 ## Evaluation Process
-Your goal is to deeply analyze the given input scope and surface the most relevant design principles and red flags. Be specific and provide actionable feedback. Be thorough, but concise. Avoid generic statements. Focus on the most important issues and provide concrete suggestions for improvement. Provide clear evidence that you have identified a principle or red flag, and explain why it is relevant to the input.
+Surface the design principles and red flags that matter most for this input. Report each with evidence from the input, why it applies here, and a concrete change.
 
 ## Output Format
 
