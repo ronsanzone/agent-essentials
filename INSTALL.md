@@ -47,7 +47,7 @@ scripts/install-claude.sh --dry-run            # nothing unexpected planned
 test ! -L ~/.claude/.mcp.json && test ! -L ~/.claude/settings.local.json
 readlink ~/.agents/skills/ship           # -> <repo>/skills/ship
 readlink ~/.claude/skills/ship           # -> ../../.agents/skills/ship
-readlink ~/.claude/hooks/guards.sh ~/.claude/agents/codebase-analyzer.md
+readlink ~/.claude/hooks/guards.sh
 echo '{"tool_name":"Bash","tool_input":{"command":"git push --force origin x"}}' | ~/.claude/hooks/guards.sh   # -> ask
 ```
 

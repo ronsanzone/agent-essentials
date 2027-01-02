@@ -44,7 +44,7 @@ Shared by Claude Code (imported from `~/.claude/CLAUDE.md`), OpenCode (`~/.confi
 * Jira, Confluence, Evergreen, Glean and other SaaS tools live behind the **Executor** MCP server (one catalog). Load the `executor-usage` skill before the first call: it has the calling rules and known tool paths.
 * Grafana, Splunk and PagerDuty: use the adfa-tools obs CLIs (`grafq`, `splq`, `pdq`, `obsev`), not Executor.
 * Browser Control runs in background tabs: never call `page.bringToFront()` or start a recording unless the user asks; both pull Chrome to the front over their work.
-* **Driving another OpenCode session:** start it as the TUI in a Rex tab (`opencode -s <session id>`, or start it with `opencode run --agent <agent> -m <model>` once, then attach the TUI to that session). Never drive a session through repeated headless `opencode run`: it cannot answer permission prompts or questions, exits when a turn ends while subagents and review replies still arrive, and the user cannot watch or steer it.
+* **Driving another OpenCode session:** load the `opencode-sessions` skill—create and prompt the session via the OpenCode V2 server API (`POST opencode:///api/session` + `POST .../prompt`), and only attach a Rex TUI tab (`opencode -s <sessionID>`) when `rex` and `$REX_SESSION` are present. Never drive a session through repeated headless `opencode run`: it cannot answer permission prompts or questions, exits when a turn ends while subagents and review replies still arrive, and the user cannot watch or steer it.
 
 ## Context
 

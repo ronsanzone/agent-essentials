@@ -35,6 +35,7 @@ It never touches `~/.claude/.mcp.json`, `~/.claude/settings.local.json`, auth, p
 | **creating-motion-visuals** | user (`/creating-motion-visuals`) | Create motion visuals with Psychopomp |
 | **executor-usage** | model + `/executor-usage` | Executor 2 calling pattern, known tool paths (Jira, Confluence, Evergreen, Glean), result unwrapping |
 | **handoff** | model + `/handoff` | Write a handoff doc for another session or model |
+| **opencode-sessions** | model + `/opencode-sessions` | Spawn, message, inspect, and coordinate peer OpenCode sessions via the V2 server API (Desktop/Rune or optional Rex TUI attach) |
 | **maintain-verification-skill** | user (`/maintain-verification-skill`) | Periodic pass that keeps a project's verification skill and feature map honest |
 | **recall** | model + `/recall` | Recall prior work from the `trail` index (`~/code/trail`), its notes and live git/gh state |
 | **reply-pack** | model + `/reply-pack` | Answer review comments on your PR: an HTML pack per thread (comment, diff, why, diagram, reply), approved in Plannotator, then posted |
@@ -44,6 +45,7 @@ It never touches `~/.claude/.mcp.json`, `~/.claude/settings.local.json`, auth, p
 | **show-me** | model + `/show-me` | Help the user understand the current topic visually with concise diagrams and focused HTML artifacts |
 | **software-design-philosophy** | model + `/software-design-philosophy` | Evaluate code and designs using *A Philosophy of Software Design* |
 | **tech-sheet** | model + `/tech-sheet` | Printable technical explainers: one A4 sheet per section, claim headings, Leroy-lettered drawings, a note margin and two inks that survive grayscale, rendered to PDF |
+| **ui-smells** | model + `/ui-smells` | Audit and prevent LLM UI smells when building or reviewing UIs, components, and user-facing copy |
 | **why** | user (`/why`) | Design rationale from the historical record |
 
 Retired skills live in `deprecated-skills/`; `scripts/install-claude.sh --prune` removes them from the store.
@@ -59,7 +61,6 @@ One set of global rules for all three harnesses: simplicity and precedent, execu
 - `CLAUDE.md` — imports the shared rules, adds Claude-only subagent routing and Executor tool names.
 - `settings.json` — permissions (`defaultMode: auto`), model/effort, hooks. Machine-specific hooks and paths go in `settings.local.json` (see the `.example`).
 - `hooks/guards.sh` — PreToolUse guards: untracked `.md` inside a work monorepo → ask; `--clean-db`, `reset --hard`, force push → ask; `rm` under `~/.claude/projects/*/memory` → deny.
-- `agents/` — `codebase-analyzer` (model inherit), `codebase-locator`, `codebase-pattern-finder`, `web-search-researcher`.
 - `mods/` — local Claude Code mods loaded via `CLAUDE_CODE_PLUGIN_DIRS`: `ci-band` (`/ci` PR/CI status band), `artifact-tray`.
 - Claude Code writes `/model`, `/effort` and plugin changes through the `settings.json` symlink, so those land in this repo: commit or revert them.
 
